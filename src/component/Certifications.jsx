@@ -1,65 +1,80 @@
-import mtcna from '../assets/fotomtcna.png';
+import { BadgeCheck, Calendar, Building, Clock, Expand } from "lucide-react";
+import mtcna from "../assets/fotomtcna.png";
 
+export default function Certifications({ onPreviewImage }) {
+  return (
+    <article
+      id="certifications"
+      className="group flex flex-col justify-between rounded-3xl bg-white p-4 shadow-sm shadow-stone-900/[0.03] ring-1 ring-stone-900/[0.06] transition-all duration-300 hover:shadow-xl hover:shadow-stone-900/[0.06] sm:p-5 dark:bg-stone-900 dark:ring-white/[0.07] dark:hover:ring-white/[0.14] dark:hover:shadow-black/40"
+    >
+      <div>
+        {/* Gallery Preview Stage */}
+        <button
+          type="button"
+          onClick={() =>
+            onPreviewImage?.({
+              src: mtcna,
+              alt: "Sertifikat MTCNA Dandy Ghaisan Vidyanto",
+              title: "MTCNA — MikroTik Certified Network Associate",
+              subtitle: "Diterbitkan 27 Feb 2026 • MikroTik Latvia",
+            })
+          }
+          aria-label="Perbesar sertifikat MTCNA"
+          className="group/cert relative flex h-56 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#EFECE5] p-5 transition-colors dark:bg-[#0C0A09]"
+        >
+          <img
+            src={mtcna}
+            alt="Sertifikat MTCNA Dandy Ghaisan Vidyanto"
+            loading="lazy"
+            className="max-h-full w-auto rounded-lg object-contain shadow-md shadow-stone-900/15 transition-transform duration-500 group-hover/cert:scale-[1.04] dark:shadow-black/60"
+          />
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-stone-900/80 px-2.5 py-1 text-[11px] font-medium text-stone-50 backdrop-blur-sm md:opacity-0 md:transition-opacity md:duration-200 md:group-hover/cert:opacity-100">
+            <Expand size={11} />
+            Lihat Sertifikat
+          </span>
+        </button>
 
-export default function Certifications() {
-    return (
-        <section id="certifications" className="py-20 bg-gray-50">
-            <div className="max-w-4xl mx-auto px-4">
+        {/* Body */}
+        <div className="px-2 pt-6 sm:px-3">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <BadgeCheck size={13} />
+              Sertifikasi Internasional
+            </span>
+          </div>
 
-                <div className="mb-12 text-center" data-aos="fade-up">
-                    <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-primary">
-                        Pencapaian
-                    </p>
-                    <h2 className="text-3xl font-bold text-slate-900">
-                        Lisensi & Sertifikasi
-                    </h2>
-                </div>
+          <h3 className="text-xl font-bold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-50">
+            MTCNA — MikroTik Certified
+          </h3>
 
-               
-                <div
-                    className="bg-white p-6 md:p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col md:flex-row items-center gap-8 group"
-                    data-aos="fade-up"
-                >
-                    <div className="w-full md:w-1/3 relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+          <p className="mt-1 text-sm font-semibold text-primary dark:text-orange-400">
+            MikroTik Certified Network Associate
+          </p>
 
-                        <img
-                            src={mtcna}
-                            alt="Sertifikat MTCNA Dandy Ghaisan Vidyanto"
-                            className="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500"
-                        />
+          <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+            Sertifikasi resmi berskala internasional dari MikroTik yang
+            memvalidasi kemampuan konfigurasi jaringan, routing, switching,
+            firewall, dan manajemen perangkat MikroTik, yang turut memperkuat
+            kemampuan logika teknis dan pemecahan masalah.
+          </p>
+        </div>
+      </div>
 
-
-                    </div>
-
-                    <div className="w-full md:w-2/3">
-                        <div className="flex flex-wrap items-center gap-3 mb-2">
-                            <h3 className="text-2xl font-bold text-slate-900">MTCNA</h3>
-                            <span className="px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs font-semibold border border-green-200">
-                                Internasional
-                            </span>
-                        </div>
-                        <p className="text-md text-primary font-semibold mb-4">
-                            MikroTik Certified Network Associate
-                        </p>
-                        <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                            Sertifikasi resmi berskala internasional dari MikroTik yang memvalidasi
-                            kemampuan konfigurasi jaringan, routing, switching, firewall,
-                            dan manajemen perangkat MikroTik, yang turut memperkuat kemampuan logika teknis dan pemecahan masalah.
-                        </p>
-                        <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-5">
-                            <div>
-                                <p className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">Diterbitkan</p>
-                                <p className="text-sm font-semibold text-slate-800">27 Feb 2026</p>
-                            </div>
-                            <div>
-                                <p className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">Penerbit</p>
-                                <p className="text-sm font-semibold text-slate-800">MikroTik Latvia</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-    );
+      {/* Clean Footer Metadata */}
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-stone-200/70 px-2 pt-4 text-xs text-stone-500 sm:px-3 dark:border-stone-800 dark:text-stone-400">
+        <span className="inline-flex items-center gap-1.5 font-medium text-stone-700 dark:text-stone-300">
+          <Calendar size={13} className="text-stone-400" />
+          27 Feb 2026
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-medium text-stone-700 dark:text-stone-300">
+          <Building size={13} className="text-stone-400" />
+          MikroTik Latvia
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-medium text-stone-700 dark:text-stone-300">
+          <Clock size={13} className="text-stone-400" />
+          Berlaku 3 Tahun
+        </span>
+      </div>
+    </article>
+  );
 }

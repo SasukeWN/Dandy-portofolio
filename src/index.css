@@ -1,15 +1,78 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-primary: #2563EB;
+  --color-primary: #C2410C;
+  --color-primary-hover: #9A3412;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #1C1917;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0C0A09;
+    color: #F5F5F4;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  section[id] {
+    scroll-margin-top: 28px;
+  }
 }
 
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f9fafb;
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(28, 25, 23, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
+.dark .bg-dot-pattern {
+  background-image: radial-gradient(rgba(245, 245, 244, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-in {
+  animation: cardFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
