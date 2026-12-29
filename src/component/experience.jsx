@@ -18,55 +18,51 @@ export default function Experience({ onPreviewImage }) {
             Pengalaman &amp; Sertifikasi
           </h2>
           <p className="mt-2.5 max-w-xl text-sm text-stone-600 sm:text-base dark:text-stone-400">
-            Rekam jejak praktik industri dan sertifikasi resmi yang melatih ketelitian serta pemecahan masalah teknis.
+            Rekam jejak praktik industri serta sertifikasi resmi yang mendukung ketelitian dan inovasi pengembangan solusi digital.
           </p>
         </div>
 
-        {/* 2-Column Side-by-Side Bento Grid */}
-        <div
-          className="grid gap-6 lg:grid-cols-2"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          {/* Left Card: Internship Experience */}
-          <article className="group flex flex-col justify-between rounded-3xl bg-white p-4 shadow-sm shadow-stone-900/[0.03] ring-1 ring-stone-900/[0.06] transition-all duration-300 hover:shadow-xl hover:shadow-stone-900/[0.06] sm:p-5 dark:bg-stone-900 dark:ring-white/[0.07] dark:hover:ring-white/[0.14] dark:hover:shadow-black/40">
-            <div>
-              {/* Gallery Preview Stage */}
-              <button
-                type="button"
-                onClick={() =>
-                  onPreviewImage?.({
-                    src: serti,
-                    alt: "Sertifikat Magang PT Telkom Infrastruktur Indonesia",
-                    title: "Sertifikat Magang — PT Telkom Infrastruktur Indonesia",
-                    subtitle:
-                      "Operation Helpdesk • Divisi Assurance (Juli – Desember 2025)",
-                  })
-                }
-                aria-label="Perbesar sertifikat magang"
-                className="group/cert relative flex h-56 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#EFECE5] p-5 transition-colors dark:bg-[#0C0A09]"
-              >
-                <img
-                  src={serti}
-                  alt="Sertifikat Magang PT Telkom Infrastruktur Indonesia"
-                  loading="lazy"
-                  className="max-h-full w-auto rounded-lg object-contain shadow-md shadow-stone-900/15 transition-transform duration-500 group-hover/cert:scale-[1.04] dark:shadow-black/60"
-                />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-stone-900/80 px-2.5 py-1 text-[11px] font-medium text-stone-50 backdrop-blur-sm md:opacity-0 md:transition-opacity md:duration-200 md:group-hover/cert:opacity-100">
-                  <Expand size={11} />
-                  Lihat Sertifikat
-                </span>
-              </button>
+        {/* Asymmetric 1 + 2 Bento Layout: Featured Work Experience on Top, 2 Certificates Below */}
+        <div className="space-y-6" data-aos="fade-up" data-aos-delay="100">
+          {/* Top Wide Bento Card: Internship Experience */}
+          <article className="group flex flex-col overflow-hidden rounded-3xl bg-white p-4 shadow-sm shadow-stone-900/[0.03] ring-1 ring-stone-900/[0.06] transition-all duration-300 hover:shadow-xl hover:shadow-stone-900/[0.06] sm:p-5 md:flex-row md:items-center md:gap-6 dark:bg-stone-900 dark:ring-white/[0.07] dark:hover:ring-white/[0.14] dark:hover:shadow-black/40">
+            {/* Certificate Preview Stage */}
+            <button
+              type="button"
+              onClick={() =>
+                onPreviewImage?.({
+                  src: serti,
+                  alt: "Sertifikat Magang PT Telkom Infrastruktur Indonesia",
+                  title: "Sertifikat Magang — PT Telkom Infrastruktur Indonesia",
+                  subtitle:
+                    "Operation Helpdesk • Divisi Assurance (Juli – Desember 2025)",
+                })
+              }
+              aria-label="Perbesar sertifikat magang"
+              className="group/cert relative flex h-56 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#EFECE5] p-5 transition-colors md:h-64 md:w-[44%] dark:bg-[#0C0A09]"
+            >
+              <img
+                src={serti}
+                alt="Sertifikat Magang PT Telkom Infrastruktur Indonesia"
+                loading="lazy"
+                className="max-h-full w-auto rounded-lg object-contain shadow-md shadow-stone-900/15 transition-transform duration-500 group-hover/cert:scale-[1.04] dark:shadow-black/60"
+              />
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-stone-900/80 px-2.5 py-1 text-[11px] font-medium text-stone-50 backdrop-blur-sm md:opacity-0 md:transition-opacity md:duration-200 md:group-hover/cert:opacity-100">
+                <Expand size={11} />
+                Lihat Sertifikat
+              </span>
+            </button>
 
-              {/* Body */}
-              <div className="px-2 pt-6 sm:px-3">
+            {/* Body & Metadata */}
+            <div className="flex flex-1 flex-col justify-between px-2 pt-6 sm:px-3 md:py-2">
+              <div>
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-orange-500/10 px-3 py-1 font-mono text-xs font-semibold text-primary dark:bg-orange-500/15 dark:text-orange-300">
                     2025
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
                     <Briefcase size={12} />
-                    PKL / Internship
+                    Pengalaman Kerja (PKL / Internship)
                   </span>
                 </div>
 
@@ -79,29 +75,28 @@ export default function Experience({ onPreviewImage }) {
                   PT Telkom Infrastruktur Indonesia
                 </p>
 
-                <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
                   Selama menjalani Praktik Kerja Lapangan, saya mendapatkan
                   pengalaman dalam lingkungan kerja profesional pada bidang
                   operasional dan helpdesk—terlibat dalam proses monitoring,
                   pengecekan laporan, serta penggunaan tools internal operasional.
                 </p>
               </div>
-            </div>
 
-            {/* Clean Footer Metadata */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-stone-200/70 px-2 pt-4 text-xs text-stone-500 sm:px-3 dark:border-stone-800 dark:text-stone-400">
-              <span className="inline-flex items-center gap-1.5 font-medium text-stone-700 dark:text-stone-300">
-                <Calendar size={13} className="text-stone-400" />
-                Juli – Desember 2025
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-stone-700 dark:text-stone-300">
-                <Briefcase size={13} className="text-stone-400" />
-                Divisi Assurance
-              </span>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-stone-200/70 pt-4 text-xs text-stone-500 dark:border-stone-800 dark:text-stone-400">
+                <span className="inline-flex items-center gap-1.5 font-medium text-stone-700 dark:text-stone-300">
+                  <Calendar size={13} className="text-stone-400" />
+                  Juli – Desember 2025
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-medium text-stone-700 dark:text-stone-300">
+                  <Briefcase size={13} className="text-stone-400" />
+                  Divisi Assurance
+                </span>
+              </div>
             </div>
           </article>
 
-          {/* Right Card: MTCNA International Certification */}
+          {/* Bottom 2-Column Bento Row: MTCNA + Logicodix 2026 UNESA */}
           <Certifications onPreviewImage={onPreviewImage} />
         </div>
       </div>

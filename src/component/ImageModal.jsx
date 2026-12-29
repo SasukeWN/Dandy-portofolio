@@ -53,7 +53,7 @@ export default function ImageModal({ image, onClose }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-3.5 py-2 text-xs font-semibold text-stone-50 transition hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-white"
               >
-                Kunjungi
+                {image.urlLabel || "Kunjungi"}
                 <ExternalLink size={14} />
               </a>
             )}
